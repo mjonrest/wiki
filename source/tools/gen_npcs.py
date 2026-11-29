@@ -56,6 +56,58 @@ def callshop_names(body, known):
     return list(dict.fromkeys(out))
 
 
+def _battle_flag(name):
+    """Value of a battle config flag: conf/import/battle_conf.txt overrides conf/battle/*.conf (None if unset)."""
+    val = None
+    for rel in sorted(os.listdir(os.path.join(ROOT, "conf/battle"))) if os.path.isdir(os.path.join(ROOT, "conf/battle")) else []:
+        path = os.path.join(ROOT, "conf/battle", rel)
+        if rel.endswith(".conf"):
+            for m in re.finditer(r"^" + re.escape(name) + r"\s*:\s*(\S+)", open(path, encoding="utf-8", errors="replace").read(), re.M):
+                val = m.group(1)
+    imp = os.path.join(ROOT, "conf/import/battle_conf.txt")
+    if os.path.exists(imp):
+        for m in re.finditer(r"^" + re.escape(name) + r"\s*:\s*(\S+)", open(imp, encoding="utf-8", errors="replace").read(), re.M):
+            val = m.group(1)
+    return val
+
+
+def _branch(body, start):
+    """Text inside the { } block that opens at or after body[start]."""
+    i = body.find("{", start)
+    if i < 0:
+        return ""
+    depth = 0
+    for j in range(i, len(body)):
+        if body[j] == "{":
+            depth += 1
+        elif body[j] == "}":
+            depth -= 1
+            if not depth:
+                return body[i + 1:j]
+    return body[i + 1:]
+
+
+def unloaded_npcs(bodies):
+    """NPC names a script unloads on start because a feature flag is on, e.g. the renewal barter scripts
+    (refine.txt, Dealer_Update.txt) unload the classic Dietrich / Trap Specialist when feature.barter is on.
+    Those NPCs are not in game, and the replacement often stands on the same spot, so it must win."""
+    out = set()
+    flag = re.compile(r'if\s*\(\s*(!?)\s*getbattleflag\(\s*"([\w.]+)"\s*\)\s*\)')
+    for body in bodies:
+        if "unloadnpc" not in body:
+            continue
+        for m in flag.finditer(body):
+            on = str(_battle_flag(m.group(2))).lower() in ("on", "yes", "1", "true")
+            if on == (m.group(1) == "!"):
+                continue  # this branch does not run on our server
+            out.update(re.findall(r'unloadnpc\s*\(?\s*"([^"]+)"', _branch(body, m.end())))
+    return out
+
+
+def _is_script(d):
+    return d["type"] == "script" or d["type"].startswith("script")
+
+
 def sprite_ids():
     """{'4_M_MERCHANT': 86, ...} from the e_job_types enum in src/map/npc.hpp."""
     path = os.path.join(ROOT, "src/map/npc.hpp")
@@ -279,9 +331,37 @@ def build(items, by_aegis, docs_dir=None):
             rows.append([iid, [c for c in cost if c[0] is not None]])
         return rows
 
+    def add_script(n, body):
+        """Add what a script NPC says, gives, takes, opens and sells to its entry (merging with what is there)."""
+        if not body:
+            return
+        sells, trades = [], []
+        for shop in callshop_names(body, known_shops):
+            if shop in floating_sells:
+                sells += floating_sells[shop]
+            elif shop in barters:
+                trades += barter_rows(barters[shop])
+        for k, v in (("says", _says(body)), ("menu", _options(body)),
+                     ("gives", script_gives(body, by_aegis, items, funcs)), ("takes", _items(TAKE, body, by_aegis, items)),
+                     ("warps", list(dict.fromkeys(w for w in WARP.findall(body) if w not in ("SavePoint", "Random")))[:20]),
+                     ("instances", list(dict.fromkeys(INSTANCE.findall(body)))),
+                     ("enchants", enchant_ids(body)),
+                     ("quests", [[int(q), quests.get(int(q), {}).get("Title", "")] for q in dict.fromkeys(QUEST.findall(body))][:30]),
+                     ("sells", sells[:3000]), ("barter", trades[:3000])):
+            if not v:
+                continue
+            if k not in n:
+                n[k] = v
+            elif isinstance(n[k], list) and isinstance(v, list):
+                have = {repr(x) for x in n[k]}
+                n[k] = n[k] + [x for x in v if repr(x) not in have]
+
     # Pass 2: visible NPCs, merging duplicates of one source into one entry with several locations.
     npcs = {}
+    gone = unloaded_npcs(d["body"] for d in defs.values())
     for d in order:
+        if d["raw"].split("::")[0] in gone:
+            continue
         t = d["type"]
         src = d
         if t.startswith("duplicate("):
@@ -301,31 +381,18 @@ def build(items, by_aegis, docs_dir=None):
                 have = {r[0] for r in n.get("sells", [])}
                 n.setdefault("sells", []).extend(r for r in _shop_sells(src["type"], src["rest"], items, main.CURRENCIES)
                                                  if r[0] not in have)
+            elif src["raw"] not in n["raws"] and _is_script(src):
+                # Two different scripts with one name on one spot (classic + renewal Dietrich in prt_in): both
+                # are in game, so the second one's dialog, rewards and shops join the entry instead of vanishing.
+                n["raws"].append(src["raw"])
+                add_script(n, src["body"])
             continue
-        body = src["body"] if src["type"] == "script" or src["type"].startswith("script") else ""
         n = npcs[key] = {"name": d["name"], "sprite": sprite if sprite is not None else -1, "file": src["file"],
                          "locs": [[d["map"], d["x"], d["y"]]], "raws": [src["raw"]]}
         if src["type"] in SHOP_TYPES:
             n["sells"] = floating_sells.get(src["raw"].split("::")[-1]) or _shop_sells(src["type"], src["rest"], items, main.CURRENCIES)
-        if body:
-            for k, v in (("says", _says(body)), ("menu", _options(body)),
-                         ("gives", script_gives(body, by_aegis, items, funcs)), ("takes", _items(TAKE, body, by_aegis, items)),
-                         ("warps", list(dict.fromkeys(w for w in WARP.findall(body) if w not in ("SavePoint", "Random")))[:20]),
-                         ("instances", list(dict.fromkeys(INSTANCE.findall(body)))),
-                         ("enchants", enchant_ids(body)),
-                         ("quests", [[int(q), quests.get(int(q), {}).get("Title", "")] for q in dict.fromkeys(QUEST.findall(body))][:30])):
-                if v:
-                    n[k] = v
-            sells, trades = [], []
-            for shop in callshop_names(body, known_shops):
-                if shop in floating_sells:
-                    sells += floating_sells[shop]
-                elif shop in barters:
-                    trades += barter_rows(barters[shop])
-            if sells:
-                n["sells"] = sells[:3000]
-            if trades:
-                n["barter"] = trades[:3000]
+        if _is_script(src):
+            add_script(n, src["body"])
     for name, shop in barters.items():
         if shop.get("Map"):
             spr = _sprite(str(shop.get("Sprite", "4_M_MERCHANT")), ids)
