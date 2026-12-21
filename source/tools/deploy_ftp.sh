@@ -35,7 +35,19 @@ tries=${FTP_LOGIN_TRIES:-4}
 try=1
 until ftp "set net:max-retries 2; cls -1 >/dev/null" 2>"$tmp/login.err"; do
   if [ "$try" -ge "$tries" ]; then
-    echo "::error::Could not connect or log in to the FTP host after $tries tries: $(tr '\n' ' ' < "$tmp/login.err")"
+    err=$(tr '\n' ' ' < "$tmp/login.err")
+    # A host that can't be reached (not a rejected login) has so far always come back on its own, and the next
+    # deploy (after the hourly "Rebuild wiki" check) uploads everything that was missed. So only fail the run, and
+    # send the "Run failed" email, when the host has been unreachable for a whole day (FTP_DOWN_HOURS).
+    if ! grep -qiE 'login|530|password|authentic' "$tmp/login.err" && [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
+      last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?status=success&per_page=1" \
+        --jq '.workflow_runs[0].updated_at // empty' 2>/dev/null || true)
+      if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt $(( ${FTP_DOWN_HOURS:-24} * 3600 )) ]; then
+        echo "::warning::The FTP host could not be reached ($err). The last good upload was at $last, so the next run will catch up."
+        exit 0
+      fi
+    fi
+    echo "::error::Could not connect or log in to the FTP host after $tries tries: $err"
     echo "Check that the host is up, that FTP_SERVER, FTP_USERNAME and FTP_PASSWORD still match WinSCP, and that the host's firewall does not block GitHub."
     exit 1
   fi
