@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: deploy-wiki
@@ -82,4 +83,5 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_DIR: ${{ vars.FTP_DIR || 'domains/miracle-mmo.com/public_html/wiki' }}
           FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'ftp' }}
+          GH_TOKEN: ${{ github.token }}
         run: source/tools/deploy_ftp.sh
