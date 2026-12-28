@@ -57,7 +57,8 @@ supporters are rewarded:
 | Other players revived | {{ scalar(wb, "bs_revive_pt", "World Boss") }} each (max {{ scalar(wb, "bs_revive_cap", "World Boss") }}) |
 
 - Every point gives **{{ scalar(wb, "soul_amount", "World Boss") }} {{ item(scalar(wb, "soul_item", "World Boss")) }}**,
-  up to **{{ "{:,}".format(scalar(wb, "soul_cap", "World Boss")) }} souls**.
+  up to **{{ "{:,}".format(scalar(wb, "soul_cap", "World Boss")) }} souls in total**. This limit includes the party
+  bonus and guardian bounty below; only the {{ item_name(30034) }} bonus is added on top.
 - There is **no base reward**: a single hit gives nothing. Guardian hunters with no point only get their guardian bounty.
 - **Fair-play rules:** self-buffs and self-heals do not count. A buff only counts if it really lands, and the
   same buff on the same player counts once per minute. Only HP really restored counts (healing someone at full HP
