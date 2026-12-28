@@ -41,15 +41,15 @@ supporters are rewarded:
 | Buffs given to **other** players (party members or anyone on the map, songs and dances included) | 1 per {{ scalar(wb, "bs_buff_per_pt", "World Boss") }} buffs (max {{ scalar(wb, "bs_buff_cap", "World Boss") }}) |
 | Skills used on the boss | 1 per {{ scalar(wb, "bs_skill_per_pt", "World Boss") }} skills (max {{ scalar(wb, "bs_skill_cap", "World Boss") }}) |
 | HP healed on **other** players | 1 per {{ "{:,}".format(scalar(wb, "bs_heal_per_pt", "World Boss")) }} HP (max {{ scalar(wb, "bs_heal_cap", "World Boss") }}) |
-| Other players revived | {{ scalar(wb, "bs_revive_pt", "World Boss") }} each (max {{ scalar(wb, "bs_revive_cap", "World Boss") }}) |
+| Other players revived after the boss killed them | {{ scalar(wb, "bs_revive_pt", "World Boss") }} each (max {{ scalar(wb, "bs_revive_cap", "World Boss") }}) |
 
 - Every point gives **{{ scalar(wb, "soul_amount", "World Boss") }} {{ item(scalar(wb, "soul_item", "World Boss")) }}**,
   up to **{{ "{:,}".format(scalar(wb, "soul_cap", "World Boss")) }} souls**.
-- Everyone who hit the boss, supported another player or killed a guardian also gets a **base reward** of
-  {{ scalar(wb, "base_min", "World Boss") }} ~ {{ scalar(wb, "base_max", "World Boss") }} {{ item_name(30007) }}.
+- Everyone with **at least 1 point** also gets a **base reward** of
+  {{ scalar(wb, "base_min", "World Boss") }} ~ {{ scalar(wb, "base_max", "World Boss") }} {{ item_name(30007) }}. A single hit gives nothing; guardian hunters with no point only get their guardian bounty.
 - **Fair-play rules:** self-buffs and self-heals do not count. A buff only counts if it really lands, and the
   same buff on the same player counts once per minute. Only HP really restored counts (healing someone at full HP
-  gives nothing), and healing the boss never counts. Reviving the same player counts once per minute. Skills on the
+  gives nothing), and healing the boss never counts. A revive only counts if the World Boss itself killed that player (dying to your own skills gives nothing), and reviving the same player counts once per minute. Skills on the
   boss count at most once per second.
 - **Party bonus:** +{{ scalar(wb, "party_bonus_per", "World Boss") }}% of your own score souls for every other party
   member who also earned score souls (up to +{{ scalar(wb, "party_bonus_max", "World Boss") }}%, a full party).
