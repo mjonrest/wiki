@@ -7214,37 +7214,90 @@
 <p>Every monster killed on the server adds <strong>1 soul</strong> to a shared counter. When it reaches
 <strong>75,000 souls</strong>, any player of <strong>Base Level 275</strong> can summon the World Boss at the World Boss NPC.</p>
 <ol>
-<li>The boss appears on a <strong>random field map</strong>, guarded by <strong>8 guardians</strong>, one for each of its 8 skills.
-   Each living guardian lets the boss use one skill. Kill guardians to strip them away.</li>
+<li>The boss appears on a <strong>random field map</strong>, guarded by <strong>guardians</strong>. Each living guardian lets the boss
+   keep one of its skills. Kill guardians to strip the skills away (they are marked in red on the minimap).</li>
 <li>The gate opens 5 minutes after the summon. Enter through the World Boss NPC (maximum 100 players,
    <a href="../../guide/fair-play/">one character per computer</a>).</li>
 <li>The boss leaves after <strong>1 hour</strong> if it is not defeated.</li>
 </ol>
 <h2 id="the-fight">The fight<a class="headerlink" href="#the-fight" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The boss takes <strong>50% less damage</strong>. It has high DEF and MDEF, so physical and magic builds are cut about the same.</li>
-<li>Two of its skills punish both kinds of damage: <strong>Reflect Shield</strong> sends back 25% of melee damage, and
-  <strong>Magic Mirror</strong> has a 20% chance to bounce a spell back. Kill their guardians to turn them off.</li>
-<li>It uses a skill every 3 seconds and hits harder than its base stats. Half the time it goes after one of the
-  <strong>top 5 damage dealers</strong> still on the map instead of the closest player, so the main damage dealers need support.</li>
+<li><strong>Damage reduction:</strong> the boss takes only <strong>0.001%</strong> of your damage (it is the toughest monster on the
+  server), plus another <strong>-10%</strong> from its Relieve barrier. It also has high DEF and MDEF, so physical and magic
+  builds are cut about the same. Expect big numbers to turn into small ones: bring the whole server!</li>
+<li><strong>All Reflect:</strong> the boss raises a barrier that sends the next <strong>50 hits</strong> of <strong>any</strong> kind
+  (melee, ranged, magic or other) straight back to the attacker at <strong>full damage</strong>. The boss takes nothing from
+  those hits. Hits under <strong>200,000 damage</strong> pass
+  through normally and do not use up the barrier. It lasts up to 30 seconds. Kill its guardian to turn it off.</li>
+<li><strong>It hunts you:</strong> every few seconds the boss checks who dealt it the most damage since its last check and goes
+  after that player. If they are far away it <strong>leaps</strong> right next to them, and its big single-target skills are
+  aimed at them. You get a red "hunting YOU" message when you are its target, so stay close to your healers.</li>
+<li>It uses a skill every 3 seconds and hits harder than its base stats.</li>
 <li>At <strong>50% HP</strong> it becomes <strong>Enraged</strong>: more damage and skills come faster.</li>
 <li>At <strong>25% HP</strong> it goes <strong>Berserk</strong>: even more damage and skills twice as fast.</li>
 </ul>
-<h2 id="rewards">Rewards<a class="headerlink" href="#rewards" title="Permanent link">&para;</a></h2>
-<p>Rewards are sent <strong>by mail</strong> when the boss dies, and they depend on <strong>how much damage you dealt yourself</strong>:</p>
+<p><strong>Skills its guardians protect</strong> (kill guardians to take them away, one skill per guardian):</p>
 <ul>
-<li>You get <strong>1 <a href="../../db/items/#30007">MVP Soul</a> <small class="iid">#30007</small></strong> for every
-  <strong>10,000,000 damage</strong>, up to <strong>1,000 souls</strong>.
-  Less than 10,000,000 damage gives no reward.</li>
-<li><strong>Party bonus:</strong> +5% of your own souls for every other party member who
-  also earned a reward (up to +55%, a full party). The bonus is based on
-  your own damage only, so party members who did not fight add nothing.</li>
-<li>Only damage counts: healing or buffing other players does not earn souls, and there is no extra prize for the top
-  damage dealer.</li>
+<li><strong>All Reflect</strong> (new, see above)</li>
+<li><strong>Piety</strong> and <strong>Mediale Votum</strong></li>
+<li><strong>Earthquake</strong>, <strong>Comet</strong>, <strong>Massive F Blaster</strong> and <strong>Shadow Crow</strong></li>
+</ul>
+<p><strong>Always active:</strong></p>
+<ul>
+<li>Energy Coat and Water Barrier, and immunity to <strong>one random element</strong> that switches every 30 seconds</li>
+<li>Defender (less ranged damage), Auto Guard, Assumptio, Max Pain and self-heal</li>
+<li>Sleep, Silence, Bleeding, Freeze, Curse, Stone and Stun attacks</li>
+</ul>
+<h2 id="rewards">Rewards<a class="headerlink" href="#rewards" title="Permanent link">&para;</a></h2>
+<p>Rewards are sent <strong>by mail</strong> when the boss dies. They come from your <strong>battle score</strong>, so damage dealers <strong>and</strong>
+supporters are rewarded:</p>
+<table>
+<thead>
+<tr>
+<th>Battle stat</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Damage dealt to the boss</td>
+<td>1 per 10,000,000 damage</td>
+</tr>
+<tr>
+<td>Buffs given to <strong>other</strong> players (party members or anyone on the map, songs and dances included)</td>
+<td>1 per 2 buffs (max 150)</td>
+</tr>
+<tr>
+<td>Skills used on the boss</td>
+<td>1 per 5 skills (max 150)</td>
+</tr>
+<tr>
+<td>HP healed on <strong>other</strong> players</td>
+<td>1 per 100,000 HP (max 150)</td>
+</tr>
+<tr>
+<td>Other players revived</td>
+<td>1 each (max 100)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Every point gives <strong>1 <a href="../../db/items/#30007">MVP Soul</a> <small class="iid">#30007</small></strong>,
+  up to <strong>1,000 souls</strong>.</li>
+<li>There is <strong>no base reward</strong>: a single hit gives nothing. Guardian hunters with no point only get their guardian bounty.</li>
+<li><strong>Fair-play rules:</strong> self-buffs and self-heals do not count. A buff only counts if it really lands, and the
+  same buff on the same player counts once per minute. Only HP really restored counts (healing someone at full HP
+  gives nothing), and healing the boss never counts. Reviving the same player counts once per minute. Skills on the
+  boss count at most once per second.</li>
+<li><strong>Party bonus:</strong> +5% of your own score souls for every other party
+  member who also earned score souls (up to +55%, a full party).</li>
+<li><strong>Guardian bounty:</strong> +5 souls for every guardian you kill (max
+  10 per fight).</li>
 <li>You must still be <strong>on the boss map</strong> when it dies, and not idle for more than
   <strong>120 seconds</strong> (time spent waiting before the gate opens does not count).</li>
-<li>Only <strong>one reward per computer</strong>: if several of your characters hit the boss, only the one with the most damage
+<li>Only <strong>one reward per computer</strong>: if several of your characters took part, only the one with the best score
   is rewarded.</li>
+<li>Your battle stats are shown in your chat window and in the reward mail, and the top scores are posted on Discord.</li>
 </ul>
 <p>Every rewarded player also has a chance at these extra items:</p>
 <table>
