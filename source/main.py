@@ -364,7 +364,7 @@ def array_seq(rel, npc, var):
 
 def scalar(rel, var, npc=None):
     text = npc_block(rel, npc) if npc else script_text(rel)
-    m = re.search(r"(?:set\s+)?\.@?" + re.escape(var) + r"\s*(?:=|,)\s*(-?\d+)\s*;", text)
+    m = re.search(r"(?:set\s+)?(?:\.@?|\$)" + re.escape(var) + r"\s*(?:=|,)\s*(-?\d+)\s*;", text)
     return int(m.group(1)) if m else None
 
 
