@@ -18,7 +18,7 @@ Every monster killed on the server adds **1 soul** to a shared counter. When it 
 ## The fight
 
 - **Damage reduction:** the boss takes only **0.001%** of your damage (it is the toughest monster on the
-  server), plus another **-10%** from its Relieve barrier. It also has high DEF and MDEF, so physical and magic
+  server), plus another **-60%** from its Relieve barrier. It also has high DEF and MDEF, so physical and magic
   builds are cut about the same. Expect big numbers to turn into small ones: bring the whole server!
 - **All Reflect:** the boss raises a barrier that sends the next **{{ arl * 10 }} hits** of **any** kind
   (melee, ranged, magic or other) straight back to the attacker at **full damage**. The boss takes nothing from
