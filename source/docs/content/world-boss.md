@@ -45,8 +45,7 @@ supporters are rewarded:
 
 - Every point gives **{{ scalar(wb, "soul_amount", "World Boss") }} {{ item(scalar(wb, "soul_item", "World Boss")) }}**,
   up to **{{ "{:,}".format(scalar(wb, "soul_cap", "World Boss")) }} souls**.
-- Everyone with **at least 1 point** also gets a **base reward** of
-  {{ scalar(wb, "base_min", "World Boss") }} ~ {{ scalar(wb, "base_max", "World Boss") }} {{ item_name(30007) }}. A single hit gives nothing; guardian hunters with no point only get their guardian bounty.
+- There is **no base reward**: a single hit gives nothing. Guardian hunters with no point only get their guardian bounty.
 - **Fair-play rules:** self-buffs and self-heals do not count. A buff only counts if it really lands, and the
   same buff on the same player counts once per minute. Only HP really restored counts (healing someone at full HP
   gives nothing), and healing the boss never counts. Reviving the same player counts once per minute. Skills on the
