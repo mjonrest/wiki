@@ -28,7 +28,6 @@ Every monster killed on the server adds **1 soul** to a shared counter. When it 
   after that player. If they are far away it **leaps** right next to them, and its big single-target skills are
   aimed at them. You get a red "hunting YOU" message when you are its target, so stay close to your healers.
 - It uses a skill every 3 seconds and hits harder than its base stats.
-
 - At **50% HP** it becomes **Enraged**: more damage and skills come faster.
 - At **25% HP** it goes **Berserk**: even more damage and skills twice as fast.
 
