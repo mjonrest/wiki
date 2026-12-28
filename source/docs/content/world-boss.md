@@ -17,8 +17,9 @@ Every monster killed on the server adds **1 soul** to a shared counter. When it 
 
 ## The fight
 
-- The boss is extremely tough: it takes only a tiny part of your damage and has high DEF and MDEF,
-  so physical and magic builds are cut about the same.
+- **Damage reduction:** the boss takes only **0.001%** of your damage (it is the toughest monster on the
+  server), plus another **-10%** from its Relieve barrier. It also has high DEF and MDEF, so physical and magic
+  builds are cut about the same. Expect big numbers to turn into small ones: bring the whole server!
 - **All Reflect:** the boss raises a barrier that sends the next **{{ arl * 10 }} hits** of **any** kind
   (melee, ranged, magic or other) straight back to the attacker at **full damage**. The boss takes nothing from
   those hits. Hits under **{{ "{:,}".format(scalar(wb, "wb_allreflect_min", "World Boss")) }} damage** pass
@@ -27,8 +28,21 @@ Every monster killed on the server adds **1 soul** to a shared counter. When it 
   after that player. If they are far away it **leaps** right next to them, and its big single-target skills are
   aimed at them. You get a red "hunting YOU" message when you are its target, so stay close to your healers.
 - It uses a skill every 3 seconds and hits harder than its base stats.
+
 - At **50% HP** it becomes **Enraged**: more damage and skills come faster.
 - At **25% HP** it goes **Berserk**: even more damage and skills twice as fast.
+
+**Skills its guardians protect** (kill guardians to take them away, one skill per guardian):
+
+- **All Reflect** (new, see above)
+- **Piety** and **Mediale Votum**
+- **Earthquake**, **Comet**, **Massive F Blaster** and **Shadow Crow**
+
+**Always active:**
+
+- Energy Coat and Water Barrier, and immunity to **one random element** that switches every 30 seconds
+- Defender (less ranged damage), Auto Guard, Assumptio, Max Pain and self-heal
+- Sleep, Silence, Bleeding, Freeze, Curse, Stone and Stun attacks
 
 ## Rewards
 
