@@ -68,19 +68,22 @@ def cash_shop(out, by_aegis):
 
 
 def map_drops(out, by_aegis):
-    """["mapdrop", map, chance in 1/10000, monster id or null]"""
+    """["mapdrop", map, chance in 1/10000, monster id or null]
+
+    map_drops.yml Rate is in 1/100000 (2840 = 2.84%), unlike mob drops (1/10000),
+    so it is divided by 10 here to match the other sources and db.js pct()."""
     for rel in ydb.files("db/map_drops.yml"):
         for e in ydb.load(rel).get("Body") or []:
             for d in e.get("GlobalDrops") or []:
                 iid = by_aegis.get(str(d.get("Item")))
                 if iid is not None and d.get("Rate"):
-                    out[iid].append(["mapdrop", e.get("Map"), d["Rate"], None])
+                    out[iid].append(["mapdrop", e.get("Map"), d["Rate"] / 10, None])
             for sp in e.get("SpecificDrops") or []:
                 mid = sp.get("Monster")
                 for d in sp.get("Drops") or []:
                     iid = by_aegis.get(str(d.get("Item")))
                     if iid is not None and d.get("Rate"):
-                        out[iid].append(["mapdrop", e.get("Map"), d["Rate"], mid])
+                        out[iid].append(["mapdrop", e.get("Map"), d["Rate"] / 10, mid])
 
 
 def quest_drops(out, by_aegis, mob_by_aegis):
